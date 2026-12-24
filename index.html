@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <header>
@@ -83,6 +83,6 @@
   <p>Something missing or out of date? <a href="{{ repo }}#add-a-link">Open a pull request on GitHub</a>.</p>
   <p><a href="https://www.techgym.co.il/">Go to the main TechGym site</a></p>
 </footer>
-<script src="{{ '/assets/deadlines.js' | relative_url }}"></script>
+<script src="{{ '/assets/deadlines.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

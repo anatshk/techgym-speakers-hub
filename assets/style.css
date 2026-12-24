@@ -72,9 +72,9 @@ section:has(> .cfps) {
 .cfps th, .cfps td { padding: .9rem 1.5rem .9rem 0; text-align: start; vertical-align: top; }
 .cfps th { padding-block: .25rem .5rem; color: var(--muted); font-size: .9375rem; font-weight: 500; }
 .cfps th:last-child, .cfps td:last-child { padding-inline-end: 0; }
-.cfps th:nth-child(1) { width: 44%; }
-.cfps th:nth-child(2) { width: 16%; }
-.cfps th:nth-child(3) { width: 21%; }
+.cfps th:nth-child(1) { width: 36%; }
+.cfps th:nth-child(2) { width: 20%; }
+.cfps th:nth-child(3) { width: 24%; }
 .cfps tbody tr { border-top: 1px solid var(--line); }
 /* Hebrew entries read right to left but stay lined up with their column. */
 .cfps [dir="auto"] { text-align: left; }
