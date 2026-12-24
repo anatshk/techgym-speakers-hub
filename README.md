@@ -2,6 +2,8 @@
 
 Open CFPs, conference trackers and talk prep links, kept by the TechGym speakers community.
 
+**Site:** https://anatshk.github.io/techgym-speakers-hub/
+
 ## Add a link
 
 You can do this in the browser, without cloning anything.
