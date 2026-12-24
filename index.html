@@ -31,28 +31,39 @@
 <main>
   <section aria-labelledby="cfps">
     <h2 id="cfps">Open CFPs</h2>
-    <ul class="cfps" id="open">
-    {%- assign cfps = site.data.cfps | sort: "deadline", "last" -%}
-    {%- for c in cfps %}
-      <li{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}>
-        <a href="{{ c.url | escape }}">
-          <span class="what">
-            <strong dir="auto">{{ c.name | escape }}</strong>
-            {%- if c.event %}<span dir="auto">{{ c.event | escape }}</span>{% endif %}
-            {%- if c.note %}<span dir="auto">{{ c.note | escape }}</span>{% endif %}
-          </span>
-          <span class="when">
-            {%- if c.deadline %}<time datetime="{{ c.deadline | date: '%Y-%m-%d' }}">{{ c.deadline | date: "%-d %b %Y" }}</time> <span class="left"></span>
-            {%- else %}<span class="unknown">No deadline listed</span>{% endif -%}
-          </span>
-        </a>
-      </li>
-    {%- endfor %}
-    </ul>
+    <table class="cfps" id="open">
+      <thead>
+        <tr><th scope="col">Conference</th><th scope="col">Domain</th><th scope="col">Event</th><th scope="col">CFP deadline</th></tr>
+      </thead>
+      <tbody>
+      {%- assign cfps = site.data.cfps | sort: "deadline", "last" -%}
+      {%- for c in cfps %}
+        <tr{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}>
+          <td class="what">
+            <a href="{{ c.url | escape }}" dir="auto">{{ c.name | escape }}</a>
+            {%- if c.note %}<p dir="auto">{{ c.note | escape }}</p>{% endif %}
+          </td>
+          <td data-label="Domain"><span dir="auto">{{ c.domain | escape }}</span></td>
+          <td data-label="Event">
+            {%- if c.event_date or c.location %}<div>
+              {%- if c.event_date %}<div dir="auto">{{ c.event_date | escape }}</div>{% endif %}
+              {%- if c.location %}<div class="sub" dir="auto">{{ c.location | escape }}</div>{% endif -%}
+            </div>{% else %}<span class="sub">Not listed</span>{% endif -%}
+          </td>
+          <td data-label="CFP deadline">
+            {%- if c.deadline %}<div>
+              <time datetime="{{ c.deadline | date: '%Y-%m-%d' }}">{{ c.deadline | date: "%-d %b %Y" }}</time>
+              <div class="left"></div>
+            </div>{% else %}<span class="sub">Not listed</span>{% endif -%}
+          </td>
+        </tr>
+      {%- endfor %}
+      </tbody>
+    </table>
     <p id="none" hidden>No open CFPs right now. Know of one? <a href="{{ repo }}#add-a-link">Add it</a>.</p>
     <details id="closed" hidden>
       <summary>Closed (<span></span>)</summary>
-      <ul class="cfps"></ul>
+      <table class="cfps"><tbody></tbody></table>
     </details>
   </section>
   <div class="resources">

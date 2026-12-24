@@ -12,15 +12,19 @@
     const left = item.querySelector(".left");
     if (days < 0) {
       left.textContent = "Closed";
-      closed.querySelector("ul").prepend(item); // most recently closed first
+      closed.querySelector("tbody").prepend(item); // most recently closed first
     } else {
       left.textContent = days === 0 ? "Last day" : days === 1 ? "1 day left" : days + " days left";
       item.classList.toggle("soon", days <= 7);
     }
   }
 
-  const count = closed.querySelectorAll("li").length;
+  const count = closed.querySelectorAll("[data-deadline]").length;
   closed.hidden = count === 0;
   closed.querySelector("summary span").textContent = count;
-  document.getElementById("none").hidden = open.querySelector("li") !== null;
+  closed.querySelector("table").prepend(open.tHead.cloneNode(true));
+
+  const empty = open.tBodies[0].rows.length === 0;
+  open.hidden = empty;
+  document.getElementById("none").hidden = !empty;
 })();

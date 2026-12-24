@@ -23,14 +23,15 @@ def load(name):
     return data
 
 
-def check(where, entry, allowed):
+def check(where, entry, required, optional):
+    allowed = required | optional
     if not isinstance(entry, dict):
-        errors.append(f"{where}: each entry needs 'name:' and 'url:' lines")
+        errors.append(f"{where}: each entry needs a 'name:' line, a 'url:' line and so on")
         return
     where = f"{where} '{entry.get('name')}'"
     for key in entry.keys() - allowed:
         errors.append(f"{where}: unknown field '{key}'")
-    for key in ("name", "url"):
+    for key in sorted(required):
         if not entry.get(key):
             errors.append(f"{where}: missing '{key}'")
     for key in allowed - {"deadline"}:
@@ -50,14 +51,14 @@ def check(where, entry, allowed):
 
 
 for cfp in load("cfps.yml"):
-    check("cfps.yml", cfp, {"name", "url", "deadline", "event", "note"})
+    check("cfps.yml", cfp, {"name", "url", "domain"}, {"event_date", "location", "deadline", "note"})
 
 for section in load("resources.yml"):
     if not isinstance(section, dict) or not section.get("section") or not isinstance(section.get("links"), list):
         errors.append("resources.yml: each section needs 'section:' and a list of 'links:'")
         continue
     for link in section["links"]:
-        check(f"resources.yml, {section['section']}:", link, {"name", "url", "note"})
+        check(f"resources.yml, {section['section']}:", link, {"name", "url"}, {"note"})
 
 print("\n".join(errors) or f"OK: {len(seen)} links")
 sys.exit(bool(errors))

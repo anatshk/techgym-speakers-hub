@@ -19,12 +19,14 @@ A CFP looks like this:
 ```yaml
 - name: Example Conf 2027
   url: https://example.com/cfp
+  domain: General tech
+  event_date: 12 May 2027
+  location: Tel Aviv
   deadline: 2027-01-31
-  event: 12 May 2027, Tel Aviv
   note: Backend and data talks, in English.
 ```
 
-`name` and `url` are required. If you don't know the deadline, leave it empty and the page will say "No deadline listed". CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves.
+`name`, `url` and `domain` are required. If you don't know the deadline, leave it empty and the page will say "Not listed". CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves.
 
 If a value contains a colon followed by a space, put it in quotes: `note: "Topics: data, AI"`.
 
