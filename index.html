@@ -26,7 +26,7 @@
     Speakers Hub
   </h1>
   <p>Links for finding a stage and getting ready for it.</p>
-  <a class="add" href="{{ repo }}#add-a-link">Add a link</a>
+  <a class="add" href="{{ repo }}#add-content">Add content</a>
 </header>
 <main>
   <section aria-labelledby="cfps">
@@ -65,7 +65,7 @@
       {%- endfor %}
       </tbody>
     </table>
-    <p id="none" hidden>No open CFPs right now. Know of one? <a href="{{ repo }}#add-a-link">Add it</a>.</p>
+    <p id="none" hidden>No open CFPs right now. Know of one? <a href="{{ repo }}#add-content">Add it</a>.</p>
     <details id="closed" hidden>
       <summary>Closed (<span></span>)</summary>
       <table class="cfps"><tbody></tbody></table>
@@ -94,7 +94,7 @@
   {%- endif %}
 </main>
 <footer>
-  <p>Something missing or out of date? <a href="{{ repo }}#add-a-link">Open a pull request on GitHub</a>.</p>
+  <p>Something missing or out of date? <a href="{{ repo }}#add-content">Open a pull request on GitHub</a>.</p>
   <p><a href="https://www.techgym.co.il/">Go to the main TechGym site</a></p>
   <p class="updated">Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: "%-d %b %Y" }}</time></p>
 </footer>

@@ -4,7 +4,7 @@ Open CFPs, conference trackers and talk prep links, kept by the TechGym speakers
 
 **Site:** https://anatshk.github.io/techgym-speakers-hub/
 
-## Add a link
+## Add content
 
 Add a CFP to the table if you'd recommend it to other TechGym speakers. No need to copy everything from the conference trackers. If you find a good new tracker, add it to [`_data/cfp_aggregators.yml`](_data/cfp_aggregators.yml).
 
