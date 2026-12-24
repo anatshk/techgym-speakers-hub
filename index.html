@@ -1,0 +1,70 @@
+---
+---
+{%- assign repo = site.github.repository_url -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102243'/%3E%3Cpath d='M9 16h14M9 10v12M23 10v12' stroke='%2315d67a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header>
+  <h1>{{ site.title }}</h1>
+  <p>Links for finding a stage and getting ready for it.</p>
+  <a class="add" href="{{ repo }}#add-a-link">Add a link</a>
+</header>
+<main>
+  <section aria-labelledby="cfps">
+    <h2 id="cfps">Open CFPs</h2>
+    <ul class="cfps" id="open">
+    {%- assign cfps = site.data.cfps | sort: "deadline", "last" -%}
+    {%- for c in cfps %}
+      <li{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}>
+        <a href="{{ c.url | escape }}">
+          <span class="what">
+            <strong dir="auto">{{ c.name | escape }}</strong>
+            {%- if c.event %}<span dir="auto">{{ c.event | escape }}</span>{% endif %}
+            {%- if c.note %}<span dir="auto">{{ c.note | escape }}</span>{% endif %}
+          </span>
+          <span class="when">
+            {%- if c.deadline %}<time datetime="{{ c.deadline | date: '%Y-%m-%d' }}">{{ c.deadline | date: "%-d %b %Y" }}</time> <span class="left"></span>
+            {%- else %}<span class="unknown">No deadline listed</span>{% endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endfor %}
+    </ul>
+    <p id="none" hidden>No open CFPs right now. Know of one? <a href="{{ repo }}#add-a-link">Add it</a>.</p>
+    <details id="closed" hidden>
+      <summary>Closed (<span></span>)</summary>
+      <ul class="cfps"></ul>
+    </details>
+  </section>
+  <div class="resources">
+  {%- for s in site.data.resources %}
+  <section>
+    <h2 dir="auto">{{ s.section | escape }}</h2>
+    <ul>
+    {%- for l in s.links %}
+      <li><a href="{{ l.url | escape }}" dir="auto">{{ l.name | escape }}</a>{% if l.note %}<p dir="auto">{{ l.note | escape }}</p>{% endif %}</li>
+    {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+  </div>
+</main>
+<footer>
+  <p>Something missing or out of date? <a href="{{ repo }}#add-a-link">Open a pull request on GitHub</a>.</p>
+</footer>
+<script src="{{ '/assets/deadlines.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Open calls for papers. Add yours anywhere in the list: the page sorts by deadline.
+#
+# - name:      Conference name and year                          (required)
+#   url:       Link to the CFP itself                            (required)
+#   deadline:  Last day to submit, YYYY-MM-DD, without quotes    (leave empty if not known)
+#   event:     When and where, e.g. 12 May 2027, Tel Aviv        (optional)
+#   note:      One short line: topics, language, travel cover    (optional)
+#
+# Expired CFPs move to "Closed" on the page by themselves. No need to delete them.
+
+- name: DataCraft 2027
+  url: https://sessionize.com/datacraft-2027/
+  deadline: 2027-01-16
+  event: 31 March 2027, Habima, Tel Aviv
+  note: Technical stories about building and running data systems. Submit in English, speak in Hebrew or English.
+
+- name: Geektime Control 2027
+  url: https://www.geektime.co.il/control-2027-cfp/
+  deadline:
+  event: 10 March 2027, Tel Aviv University
+  note: Practical talks for developers on AI agent security.
