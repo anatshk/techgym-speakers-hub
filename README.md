@@ -6,14 +6,15 @@ Open CFPs, conference trackers and talk prep links, kept by the TechGym speakers
 
 ## Add a link
 
-Add a CFP to the table if you'd recommend it to other TechGym speakers. No need to copy everything from the conference trackers. If you find a good new tracker, add it to [`_data/resources.yml`](_data/resources.yml).
+Add a CFP to the table if you'd recommend it to other TechGym speakers. No need to copy everything from the conference trackers. If you find a good new tracker, add it to [`_data/cfp_aggregators.yml`](_data/cfp_aggregators.yml).
 
 You can do this in the browser, without cloning anything.
 
 1. Open the right file and click the pencil icon:
    - [`_data/cfps.yml`](_data/cfps.yml) for an open CFP
    - [`_data/thoughts.yml`](_data/thoughts.yml) for a short snippet in "Thoughts from the group"
-   - [`_data/resources.yml`](_data/resources.yml) for everything else
+   - [`_data/cfp_aggregators.yml`](_data/cfp_aggregators.yml) for a site that tracks many CFPs
+   - [`_data/talk_prep.yml`](_data/talk_prep.yml) for a talk prep guide, tool or template
 2. Copy an existing entry and change it. Keep the indentation.
 3. Click **Commit changes**, then **Propose changes**, and open the pull request.
 

@@ -1,0 +1,5 @@
+<ul>
+    {%- for l in include.links %}
+      <li><a href="{{ l.url | escape }}" dir="auto">{{ l.name | escape }}</a>{% if l.note %}<p dir="auto">{{ l.note | escape }}</p>{% endif %}</li>
+    {%- endfor %}
+    </ul>

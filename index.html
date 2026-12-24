@@ -31,7 +31,7 @@
 <main>
   <section aria-labelledby="cfps">
     <h2 id="cfps">Community Picked CFPs</h2>
-    <p class="intro">Picked by the TechGym speakers community. This isn't every open CFP: <a href="#{{ site.data.resources[0].section | slugify }}">find more on these sites</a>.</p>
+    <p class="intro">Picked by the TechGym speakers community. This isn't every open CFP: <a href="#find-more-cfps">find more on these sites</a>.</p>
     <table class="cfps" id="open">
       <thead>
         <tr><th scope="col">Conference</th><th scope="col">Domain</th><th scope="col">Event date</th><th scope="col">Location</th><th scope="col">CFP deadline</th></tr>
@@ -72,19 +72,15 @@
     </details>
   </section>
   <div class="resources">
-  {%- for s in site.data.resources %}
   <section>
-    <h2 id="{{ s.section | slugify }}" dir="auto">{{ s.section | escape }}</h2>
-    {%- if s.note %}
-    <p class="intro" dir="auto">{{ s.note | escape }}</p>
-    {%- endif %}
-    <ul>
-    {%- for l in s.links %}
-      <li><a href="{{ l.url | escape }}" dir="auto">{{ l.name | escape }}</a>{% if l.note %}<p dir="auto">{{ l.note | escape }}</p>{% endif %}</li>
-    {%- endfor %}
-    </ul>
+    <h2 id="find-more-cfps">Find more CFPs</h2>
+    <p class="intro">These sites track many more conferences, in Israel and abroad.</p>
+    {% include links.html links=site.data.cfp_aggregators %}
   </section>
-  {%- endfor %}
+  <section>
+    <h2 id="prepare-your-talk">Prepare your talk</h2>
+    {% include links.html links=site.data.talk_prep %}
+  </section>
   </div>
   {%- if site.data.thoughts and site.data.thoughts.size > 0 %}
   <section class="thoughts">

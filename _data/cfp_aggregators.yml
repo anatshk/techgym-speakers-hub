@@ -1,0 +1,13 @@
+# Sites that track many CFPs, shown under "Find more CFPs". Single CFPs go in cfps.yml.
+#
+# - name:  What it's called                 (required)
+#   url:   Link                             (required)
+#   note:  One short line about it          (optional)
+
+- name: getonstage.io
+  url: https://getonstage.io
+  note: Find conferences in Israel and abroad, and track your submissions.
+
+- name: Outside the Box CFP list
+  url: https://outside-the-box.dev/cfp
+  note: Conferences looking for speakers, with deadlines and who covers travel. In Hebrew.

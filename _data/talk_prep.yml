@@ -1,0 +1,21 @@
+# Guides, tools and templates, shown under "Prepare your talk".
+#
+# - name:  What it's called                 (required)
+#   url:   Link                             (required)
+#   note:  One short line about it          (optional)
+
+- name: TechGym lecture resources
+  url: https://www.techgym.co.il/docs/lecture-resources
+  note: Lecture resources and the TechGym slide template.
+
+- name: Make a deck with Claude or Codex
+  url: https://www.shift-smart.com/g/ktw9xncut9rs/
+  note: A short guide to building slides with AI. In Hebrew.
+
+- name: open-slide
+  url: https://github.com/open-slide/open-slide
+  note: Open-source tool for making slides with AI.
+
+- name: oklch-skill
+  url: https://github.com/jakubkrehel/oklch-skill
+  note: Agent skill for accessible, high-contrast colors.
