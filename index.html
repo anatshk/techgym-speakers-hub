@@ -40,7 +40,7 @@
       {%- for group in cfps -%}
       {%- assign same_deadline = group.items | sort: "event_date", "last" -%}
       {%- for c in same_deadline %}
-        <tr{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}>
+        <tr{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}{% if c.event_date %} data-event="{{ c.event_date | date: '%Y-%m-%d' }}"{% endif %}>
           <td class="what">
             <a href="{{ c.url | escape }}" dir="auto">{{ c.name | escape }}</a>
             {%- if c.note %}<p dir="auto">{{ c.note | escape }}</p>{% endif %}
@@ -54,10 +54,11 @@
             {%- if c.location %}<span dir="auto">{{ c.location | escape }}</span>{% else %}<span class="sub">Not listed</span>{% endif -%}
           </td>
           <td data-label="CFP deadline">
-            {%- if c.deadline %}<div>
-              <time datetime="{{ c.deadline | date: '%Y-%m-%d' }}">{{ c.deadline | date: "%-d %b %Y" }}</time>
+            <div>
+              {%- if c.deadline %}<time datetime="{{ c.deadline | date: '%Y-%m-%d' }}">{{ c.deadline | date: "%-d %b %Y" }}</time>
+              {%- else %}<span class="sub">Not listed</span>{% endif %}
               <div class="left"></div>
-            </div>{% else %}<span class="sub">Not listed</span>{% endif -%}
+            </div>
           </td>
         </tr>
       {%- endfor -%}

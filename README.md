@@ -33,7 +33,7 @@ A CFP looks like this:
   note: Backend and data talks, in English.
 ```
 
-`name`, `url` and `domain` are required. Leave out `event_end` for a one-day event. If you don't know the deadline, leave it empty and the page will say "Not listed". Add your entry anywhere in the list: the page sorts by deadline, then by event date, nearest first. CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves.
+`name`, `url` and `domain` are required. Leave out `event_end` for a one-day event. If you don't know the deadline, leave it empty and the page will say "Not listed". Add your entry anywhere in the list: the page sorts by deadline, then by event date, nearest first. CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves. The same happens the day after the event starts, even if no deadline is listed.
 
 If a value contains a colon followed by a space, put it in quotes: `note: "Topics: data, AI"`.
 

@@ -10,7 +10,8 @@
 #   deadline:    Last day to submit, YYYY-MM-DD                    (leave empty if not known)
 #   note:        One short line: topics, language, travel cover    (optional)
 #
-# Expired CFPs move to "Closed" on the page by themselves. No need to delete them.
+# CFPs move to "Closed" on the page by themselves once the deadline or the event date
+# has passed. No need to delete them.
 
 - name: DataCraft 2027
   url: https://sessionize.com/datacraft-2027/
