@@ -12,6 +12,7 @@ You can do this in the browser, without cloning anything.
 
 1. Open the right file and click the pencil icon:
    - [`_data/cfps.yml`](_data/cfps.yml) for an open CFP
+   - [`_data/thoughts.yml`](_data/thoughts.yml) for a short snippet in "Thoughts from the group"
    - [`_data/resources.yml`](_data/resources.yml) for everything else
 2. Copy an existing entry and change it. Keep the indentation.
 3. Click **Commit changes**, then **Propose changes**, and open the pull request.

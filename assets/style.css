@@ -90,6 +90,8 @@ details { margin-top: .75rem; }
 summary { cursor: pointer; color: var(--muted); }
 details .left { font-weight: 400; color: var(--muted); }
 
+.updated { flex-basis: 100%; }
+
 .resources {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -99,6 +101,16 @@ details .left { font-weight: 400; color: var(--muted); }
 .resources li { padding: .6rem 0; }
 .resources li a { display: block; width: fit-content; font-weight: 500; font-size: 1.0625rem; }
 .resources li p { color: var(--muted); }
+
+.thoughts { margin-top: 2.5rem; }
+.thoughts ul { display: flex; flex-wrap: wrap; gap: .75rem; }
+.thoughts li {
+  max-width: 32rem;
+  padding: .7rem 1.1rem;
+  border-radius: 1rem;
+  border-end-start-radius: .2rem;
+  background: var(--panel);
+}
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
 

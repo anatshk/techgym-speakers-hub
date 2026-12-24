@@ -86,10 +86,21 @@
   </section>
   {%- endfor %}
   </div>
+  {%- if site.data.thoughts and site.data.thoughts.size > 0 %}
+  <section class="thoughts">
+    <h2>Thoughts from the group</h2>
+    <ul>
+    {%- for t in site.data.thoughts %}
+      <li dir="auto">{{ t | escape }}</li>
+    {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 </main>
 <footer>
   <p>Something missing or out of date? <a href="{{ repo }}#add-a-link">Open a pull request on GitHub</a>.</p>
   <p><a href="https://www.techgym.co.il/">Go to the main TechGym site</a></p>
+  <p class="updated">Last updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: "%-d %b %Y" }}</time></p>
 </footer>
 <script src="{{ '/assets/deadlines.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>

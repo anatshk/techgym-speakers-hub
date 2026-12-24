@@ -1,3 +1,4 @@
 title: TechGym Speakers Hub
 description: Open CFPs, conference trackers and talk prep links, kept by the TechGym speakers community.
+timezone: Asia/Jerusalem
 exclude: [README.md, scripts, Gemfile, Gemfile.lock, vendor]

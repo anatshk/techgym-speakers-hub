@@ -18,6 +18,8 @@ def load(name):
     except (yaml.YAMLError, ValueError) as e:
         errors.append(f"{name}: not valid YAML: {e}")
         return []
+    if data is None:  # only comments left in the file
+        return []
     if not isinstance(data, list):
         errors.append(f"{name}: must be a list")
         return []
@@ -67,6 +69,10 @@ for section in load("resources.yml"):
         errors.append(f"resources.yml, {section['section']}: put quotes around the value of 'note'")
     for link in section["links"]:
         check(f"resources.yml, {section['section']}:", link, {"name", "url"}, {"note"})
+
+for thought in load("thoughts.yml"):
+    if not isinstance(thought, str) or not thought.strip():
+        errors.append(f"thoughts.yml: put the whole snippet in double quotes: {thought}")
 
 print("\n".join(errors) or f"OK: {len(seen)} links")
 sys.exit(bool(errors))
