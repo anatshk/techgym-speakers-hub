@@ -8,6 +8,7 @@
   --accent: #15d67a;
   --focus: #102243;
   --panel: #eef2f7;
+  --stripe: #fafbfd;
   --soon: #b3261e;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,6 +20,7 @@
     --link: #eef2f7;
     --focus: #15d67a;
     --panel: #16294c;
+    --stripe: #1f3560;
     --soon: #ff9d92;
   }
 }
@@ -63,16 +65,17 @@ section:has(> .cfps) {
   border-radius: .75rem;
   background: var(--panel);
 }
-.cfps { width: 100%; table-layout: fixed; border-collapse: collapse; }
+/* Stripes reach past the text, so the text still lines up with the heading. */
+.cfps { width: calc(100% + 1.5rem); margin-inline: -.75rem; table-layout: fixed; border-collapse: collapse; }
 .cfps[hidden] { display: none; }
-.cfps th, .cfps td { padding: .9rem 1.5rem .9rem 0; text-align: start; vertical-align: top; }
+.cfps th, .cfps td { padding: .9rem .75rem; text-align: start; vertical-align: top; }
 .cfps th { padding-block: .25rem .5rem; color: var(--muted); font-size: .9375rem; font-weight: 500; }
-.cfps th:last-child, .cfps td:last-child { padding-inline-end: 0; }
 .cfps th:nth-child(1) { width: 33%; }
 .cfps th:nth-child(2) { width: 15%; }
 .cfps th:nth-child(3) { width: 17%; }
 .cfps th:nth-child(4) { width: 18%; }
-.cfps tbody tr { border-top: 1px solid var(--line); }
+.cfps tbody tr:first-child { border-top: 1px solid var(--line); }
+.cfps tbody tr:nth-child(odd) { background: var(--stripe); }
 /* Hebrew entries read right to left but stay lined up with their column. */
 .cfps [dir="auto"] { text-align: left; }
 .what a { display: block; width: fit-content; font-size: 1.2rem; line-height: 1.3; font-weight: 500; }
@@ -113,8 +116,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 @media (max-width: 52rem) {
   .cfps, .cfps tbody, .cfps tr, .cfps td { display: block; }
   .cfps thead { display: none; }
-  .cfps tbody tr { padding: .9rem 0; }
-  .cfps tbody tr:first-child { border-top: 0; padding-top: 0; }
+  .cfps tbody tr { padding: .9rem .75rem; }
+  .cfps tbody tr:first-child { border-top: 0; }
   .cfps td { padding: 0; }
   .cfps td + td { display: grid; grid-template-columns: 7rem 1fr; margin-top: .5rem; }
   .cfps td + td::before { content: attr(data-label); color: var(--muted); }
