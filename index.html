@@ -36,8 +36,10 @@
         <tr><th scope="col">Conference</th><th scope="col">Domain</th><th scope="col">Event</th><th scope="col">CFP deadline</th></tr>
       </thead>
       <tbody>
-      {%- assign cfps = site.data.cfps | sort: "deadline", "last" -%}
-      {%- for c in cfps %}
+      {%- assign cfps = site.data.cfps | sort: "deadline", "last" | group_by: "deadline" -%}
+      {%- for group in cfps -%}
+      {%- assign same_deadline = group.items | sort: "event_date", "last" -%}
+      {%- for c in same_deadline %}
         <tr{% if c.deadline %} data-deadline="{{ c.deadline | date: '%Y-%m-%d' }}"{% endif %}>
           <td class="what">
             <a href="{{ c.url | escape }}" dir="auto">{{ c.name | escape }}</a>
@@ -46,7 +48,7 @@
           <td data-label="Domain"><span dir="auto">{{ c.domain | escape }}</span></td>
           <td data-label="Event">
             {%- if c.event_date or c.location %}<div>
-              {%- if c.event_date %}<div dir="auto">{{ c.event_date | escape }}</div>{% endif %}
+              {%- if c.event_date %}<div>{{ c.event_date | date: "%-d %b %Y" }}{% if c.event_end %} – {{ c.event_end | date: "%-d %b %Y" }}{% endif %}</div>{% endif %}
               {%- if c.location %}<div class="sub" dir="auto">{{ c.location | escape }}</div>{% endif -%}
             </div>{% else %}<span class="sub">Not listed</span>{% endif -%}
           </td>
@@ -57,6 +59,7 @@
             </div>{% else %}<span class="sub">Not listed</span>{% endif -%}
           </td>
         </tr>
+      {%- endfor -%}
       {%- endfor %}
       </tbody>
     </table>

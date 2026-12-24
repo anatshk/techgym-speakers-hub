@@ -20,13 +20,14 @@ A CFP looks like this:
 - name: Example Conf 2027
   url: https://example.com/cfp
   domain: General tech
-  event_date: 12 May 2027
+  event_date: 2027-05-12
+  event_end: 2027-05-13
   location: Tel Aviv
   deadline: 2027-01-31
   note: Backend and data talks, in English.
 ```
 
-`name`, `url` and `domain` are required. If you don't know the deadline, leave it empty and the page will say "Not listed". CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves.
+`name`, `url` and `domain` are required. Leave out `event_end` for a one-day event. If you don't know the deadline, leave it empty and the page will say "Not listed". Add your entry anywhere in the list: the page sorts by deadline, then by event date, nearest first. CFPs stay open through their deadline day (Israel time), then move to "Closed" by themselves.
 
 If a value contains a colon followed by a space, put it in quotes: `note: "Topics: data, AI"`.
 

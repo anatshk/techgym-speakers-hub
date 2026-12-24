@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 import yaml
 
 DATA = Path(__file__).resolve().parent.parent / "_data"
+DATES = {"deadline", "event_date", "event_end"}
 errors = []
 seen = {}
 
@@ -34,7 +35,7 @@ def check(where, entry, required, optional):
     for key in sorted(required):
         if not entry.get(key):
             errors.append(f"{where}: missing '{key}'")
-    for key in allowed - {"deadline"}:
+    for key in allowed - DATES:
         if entry.get(key) is not None and not isinstance(entry[key], str):
             errors.append(f"{where}: put quotes around the value of '{key}'")
     if isinstance(entry.get("url"), str):
@@ -46,12 +47,17 @@ def check(where, entry, required, optional):
         if key in seen:
             errors.append(f"{where}: this url is already listed as {seen[key]}")
         seen[key] = where
-    if entry.get("deadline") is not None and type(entry["deadline"]) is not datetime.date:
-        errors.append(f"{where}: deadline must look like 2027-01-31, without quotes")
+    dates = {key: entry[key] for key in sorted(DATES) if entry.get(key) is not None}
+    for key, value in dates.items():
+        if type(value) is not datetime.date:
+            errors.append(f"{where}: {key} must look like 2027-01-31, without quotes")
+            return
+    if "event_end" in dates and ("event_date" not in dates or dates["event_end"] < dates["event_date"]):
+        errors.append(f"{where}: event_end must come with an event_date, and not be before it")
 
 
 for cfp in load("cfps.yml"):
-    check("cfps.yml", cfp, {"name", "url", "domain"}, {"event_date", "location", "deadline", "note"})
+    check("cfps.yml", cfp, {"name", "url", "domain"}, {"event_date", "event_end", "location", "deadline", "note"})
 
 for section in load("resources.yml"):
     if not isinstance(section, dict) or not section.get("section") or not isinstance(section.get("links"), list):
