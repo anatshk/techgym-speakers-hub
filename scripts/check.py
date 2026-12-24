@@ -63,6 +63,8 @@ for section in load("resources.yml"):
     if not isinstance(section, dict) or not section.get("section") or not isinstance(section.get("links"), list):
         errors.append("resources.yml: each section needs 'section:' and a list of 'links:'")
         continue
+    if section.get("note") is not None and not isinstance(section["note"], str):
+        errors.append(f"resources.yml, {section['section']}: put quotes around the value of 'note'")
     for link in section["links"]:
         check(f"resources.yml, {section['section']}:", link, {"name", "url"}, {"note"})
 

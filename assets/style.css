@@ -60,6 +60,7 @@ header p { grid-column: 1; color: var(--muted); font-size: 1.125rem; }
 .add:hover { text-decoration: underline; }
 
 main { margin-top: 2.5rem; }
+.intro { margin-bottom: 1rem; color: var(--muted); }
 h2 { font-size: 1.375rem; line-height: 1.25; margin-bottom: .75rem; }
 
 section:has(> .cfps) {

@@ -6,6 +6,8 @@ Open CFPs, conference trackers and talk prep links, kept by the TechGym speakers
 
 ## Add a link
 
+Add a CFP to the table if you'd recommend it to other TechGym speakers. No need to copy everything from the conference trackers. If you find a good new tracker, add it to [`_data/resources.yml`](_data/resources.yml).
+
 You can do this in the browser, without cloning anything.
 
 1. Open the right file and click the pencil icon:

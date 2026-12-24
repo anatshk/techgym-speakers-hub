@@ -1,8 +1,10 @@
 # Everything that doesn't expire. Add a link under a section, or add a new section.
 #
-# Each link needs a name and a url. The note is one short line, and optional.
+# Each link needs a name and a url. Links and sections can also have a one-line note.
+# Keep "Find more CFPs" first: the line above the CFP table links to the first section.
 
 - section: Find more CFPs
+  note: These sites track many more conferences, in Israel and abroad.
   links:
     - name: getonstage.io
       url: https://getonstage.io
